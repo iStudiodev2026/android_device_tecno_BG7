@@ -1,0 +1,23 @@
+name: Build LineageOS 24.0 for BG7
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: 'Build type (unofficial / release)'
+        required: true
+        default: 'unofficial'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout device tree
+        uses: actions/checkout@v4
+        with:
+          path: device/tecno/BG7
+
+      - name: Configure OTA & GApps manifest check
+        run: |
+          ls -la device/tecno/BG7/overlay/packages/apps/Updater/res/values/strings.xml
+          grep -n "vendor/gapps/arm64/arm64-vendor.mk" device/tecno/BG7/lineage_BG7.mk
