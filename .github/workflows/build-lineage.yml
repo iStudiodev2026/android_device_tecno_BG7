@@ -3,21 +3,35 @@ name: Build LineageOS 24.0 for BG7
 on:
   workflow_dispatch:
     inputs:
-      build_type:
-        description: 'Build type (unofficial / release)'
+      version:
+        description: 'ROM version (e.g. 24.0 minor, 24.1 or 25.0 major)'
         required: true
-        default: 'unofficial'
+        default: '24.0'
+      romtype:
+        description: 'Build type (UNOFFICIAL / RELEASE)'
+        required: true
+        default: 'UNOFFICIAL'
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
       - name: Checkout device tree
         uses: actions/checkout@v4
         with:
           path: device/tecno/BG7
 
-      - name: Configure OTA & GApps manifest check
+      - name: Verify keys and GApps integration
         run: |
-          ls -la device/tecno/BG7/overlay/packages/apps/Updater/res/values/strings.xml
+          ls -la ~/android-certs/releasekey.pk8
           grep -n "vendor/gapps/arm64/arm64-vendor.mk" device/tecno/BG7/lineage_BG7.mk
+
+      - name: Build OTA package
+        env:
+          WITH_GMS: "true"
+        run: |
+          cd ~/lineage
+          source build/envsetup.sh
+          export LINEAGE_BUILDTYPE="${{ inputs.romtype }}"
+          breakfast BG7
+          brunch BG7
