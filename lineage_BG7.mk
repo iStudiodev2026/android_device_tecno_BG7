@@ -23,3 +23,6 @@ PRODUCT_GMS_CLIENTID_BASE := android-transsion
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="sys_tssi_64_tecno-user 13 TP1A.220624.014 980772 release-keys" \
     BuildFingerprint=TECNO/TSSI/FULL-64:13/TP1A.220624.014/260121V1686:user/release-keys
+
+# Built-in MindTheGapps (arm64)
+$(call inherit-product-if-exists, vendor/gapps/arm64/arm64-vendor.mk)
